@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  // For production with Prisma Accelerate, add:
+  // directUrl = env("DATABASE_URL_DIRECT")
+}
+
+// ─── User ─────────────────────────────────────────────────────────────────────
+// Synced from Clerk via webhook. Enables local DB joins without Clerk API calls.
+
+model User {
+  id           String   @id @default(cuid())
+  clerkUserId  String   @unique
+  email        String   @unique
+  name         String?
+  imageUrl     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([clerkUserId])
+  @@index([email])
+}
+
+// ─── ErrorLog ─────────────────────────────────────────────────────────────────
+// Required in every Proveli app. Receives CLIENT errors from the browser
+// and SERVER errors from Route Handlers / Server Actions.
+
+model ErrorLog {
+  id             String    @id @default(cuid())
+  organizationId String?
+  userId         String?
+  type           ErrorType
+  code           String?
+  message        String
+  stack          String?
+  url            String
+  userAgent      String?
+  metadata       Json?
+  resolvedAt     DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@index([organizationId, createdAt(sort: Desc)])
+  @@index([type, createdAt(sort: Desc)])
+  @@index([resolvedAt])
+}
+
+enum ErrorType {
+  CLIENT
+  SERVER
+  CRON
+}
+
+// ─── AuditLog ─────────────────────────────────────────────────────────────────
+// Tracks significant user actions. Used by /admin/audit.
+
+model AuditLog {
+  id             String   @id @default(cuid())
+  organizationId String
+  userId         String
+  userEmail      String
+  action         String
+  resourceType   String
+  resourceId     String?
+  metadata       Json?
+  ipAddress      String?
+  userAgent      String?
+  createdAt      DateTime @default(now())
+
+  @@index([organizationId, createdAt(sort: Desc)])
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([action, createdAt(sort: Desc)])
+}

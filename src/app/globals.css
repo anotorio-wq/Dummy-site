@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Proveli Brand Tokens ───────────────────────────────────────────────── */
+:root {
+  /* Master brand colors */
+  --proveli-800: #0F2348;
+  --proveli-600: #1A3A6E;
+  --proveli-500: #1B4FD8;
+  --proveli-400: #3B6EEA;
+  --proveli-300: #6B93F0;
+  --proveli-100: #DBEAFE;
+  --proveli-50:  #EFF6FF;
+  --silver-500:  #8A9CB5;
+
+  /* Semantic colors */
+  --color-success: #22C55E;
+  --color-success-bg: #F0FDF4;
+  --color-warning: #EAB308;
+  --color-warning-bg: #FEFCE8;
+  --color-error: #EF4444;
+  --color-error-bg: #FEF2F2;
+  --color-info: #3B82F6;
+  --color-info-bg: #EFF6FF;
+
+  /* Gradient tokens */
+  --gradient-page: linear-gradient(135deg, #ffffff 0%, #f0f4ff 50%, #fafbff 100%);
+  --gradient-subtle: linear-gradient(180deg, #ffffff 0%, var(--proveli-50) 100%);
+  --gradient-card: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+  --gradient-card-hover: linear-gradient(135deg, #f8faff 0%, #f0f4ff 100%);
+  --gradient-dept: linear-gradient(135deg, var(--dept-pale) 0%, #ffffff 60%);
+  --gradient-mesh:
+    radial-gradient(ellipse at 20% 50%, var(--dept) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, var(--proveli-600) 0%, transparent 55%),
+    radial-gradient(ellipse at 60% 80%, color-mix(in srgb, var(--dept) 60%, #000) 0%, transparent 50%),
+    linear-gradient(135deg, var(--proveli-800) 0%, var(--proveli-600) 100%);
+
+  /* Type scale — fluid clamp */
+  --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+  --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem    + 0.5vw,  1.25rem);
+  --text-xl:   clamp(1.25rem,  1.1rem  + 0.75vw, 1.5rem);
+  --text-2xl:  clamp(1.5rem,   1.3rem  + 1vw,    2rem);
+  --text-3xl:  clamp(1.875rem, 1.5rem  + 1.5vw,  2.5rem);
+  --text-4xl:  clamp(2.25rem,  1.8rem  + 2vw,    3.5rem);
+
+  /* Radius */
+  --radius: 0.5rem;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 4px 20px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 10px 40px rgb(0 0 0 / 0.10);
+
+  /* Motion */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 100ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+
+  /* shadcn / Radix UI tokens */
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 221 83% 53%;
+}
+
+/* ─── Department Color Tokens ────────────────────────────────────────────── */
+
+[data-dept="shared"] {
+  --dept:      #1B4FD8;
+  --dept-dark: #1A3A6E;
+  --dept-pale: #EFF6FF;
+}
+
+[data-dept="sales"] {
+  --dept:      #F59E0B;
+  --dept-dark: #92400E;
+  --dept-pale: #FFFBEB;
+}
+
+[data-dept="ops"] {
+  --dept:      #06B6D4;
+  --dept-dark: #164E63;
+  --dept-pale: #ECFEFF;
+}
+
+[data-dept="people"] {
+  --dept:      #A855F7;
+  --dept-dark: #6B21A8;
+  --dept-pale: #FAF5FF;
+}
+
+[data-dept="finance"] {
+  --dept:      #059669;
+  --dept-dark: #065F46;
+  --dept-pale: #ECFDF5;
+}
+
+[data-dept="marketing"] {
+  --dept:      #EC4899;
+  --dept-dark: #9D174D;
+  --dept-pale: #FDF2F8;
+}
+
+[data-dept="it"] {
+  --dept:      #6366F1;
+  --dept-dark: #3730A3;
+  --dept-pale: #EEF2FF;
+}
+
+[data-dept="cs"] {
+  --dept:      #F97316;
+  --dept-dark: #9A3412;
+  --dept-pale: #FFF7ED;
+}
+
+[data-dept="leadership"] {
+  --dept:      #64748B;
+  --dept-dark: #334155;
+  --dept-pale: #F8FAFC;
+}
+
+/* ─── Base Styles ─────────────────────────────────────────────────────────── */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Focus rings — always visible, uses Proveli blue */
+  *:focus-visible {
+    outline: 2px solid var(--proveli-500);
+    outline-offset: 2px;
+  }
+}
+
+/* ─── Accessibility ───────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Scrollbar — hide while keeping scroll ──────────────────────────────── */
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
