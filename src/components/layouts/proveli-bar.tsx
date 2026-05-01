@@ -95,10 +95,10 @@ export function ProveliBar({ onMenuClick }: ProveliBarProps) {
         <UserButton afterSignOutUrl="/sign-in" />
       </div>
 
-      {/* Dept accent — bottom edge */}
+      {/* Dept accent — bottom edge: Proveli navy → dept color */}
       <div
         className="absolute bottom-0 left-0 right-0 h-[2.5px]"
-        style={{ background: 'var(--dept)' }}
+        style={{ background: 'linear-gradient(to right, var(--proveli-800), var(--dept))' }}
       />
     </nav>
   );

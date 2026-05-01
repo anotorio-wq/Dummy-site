@@ -9,7 +9,7 @@ interface TopNavProps {
   items?: NavItem[];
 }
 
-const DEFAULT_ITEMS: NavItem[] = [
+export const DEFAULT_ITEMS: NavItem[] = [
   { label: 'Dashboard', href: '/dashboard' },
   { label: 'Settings', href: '/dashboard/settings' },
 ];

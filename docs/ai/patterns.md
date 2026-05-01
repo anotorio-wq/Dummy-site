@@ -358,6 +358,54 @@ export async function POST(req: Request) {
 
 ---
 
+## Nav Registration Pattern
+
+Whenever you add a new dashboard route to the sidebar or top-nav, you **must** register it in `src/lib/nav-config.ts`. The settings page reads this registry to show role-permission toggles, and the dashboard layout reads it to filter each user's nav.
+
+### Checklist — adding a new route
+
+```
+1. Create the page:   src/app/(dashboard)/dashboard/[feature]/page.tsx
+2. Add to nav:        src/components/layouts/sidebar.tsx → DEFAULT_GROUPS
+                      src/components/layouts/top-nav.tsx → DEFAULT_ITEMS  (if topnav layout)
+3. Register route:    src/lib/nav-config.ts → NAV_ROUTES array
+```
+
+### Step 3 in detail
+
+```typescript
+// src/lib/nav-config.ts
+export const NAV_ROUTES: NavRouteConfig[] = [
+  { route: '/dashboard',          label: 'Dashboard', alwaysEnabled: true  },
+  { route: '/dashboard/settings', label: 'Settings',  alwaysEnabled: false },
+
+  // ↓ Add new routes here
+  { route: '/dashboard/reports',  label: 'Reports',   alwaysEnabled: false },
+];
+```
+
+| `alwaysEnabled` | When to use |
+|-----------------|-------------|
+| `true`  | Route must be reachable by every authenticated user (e.g. `/dashboard`) |
+| `false` | Route access is configurable per role via `dashboard/settings` — **use this for all new routes** |
+
+### What happens automatically
+
+- `dashboard/settings` shows the new route as a toggle for each configurable role
+- `getPermittedRoutes(role)` returns it as enabled by default (no DB record = enabled)
+- Admins can disable it for MANAGER / MEMBER / VIEWER via the settings page
+- The sidebar and top-nav filter it out for users whose role doesn't have access
+
+### Never do
+
+```
+✗ Add a nav item without a matching nav-config.ts entry — permissions won't apply
+✗ Set alwaysEnabled: true on a feature route — it bypasses the permission system
+✗ Hard-code role checks inside nav components — use nav-config.ts + getPermittedRoutes()
+```
+
+---
+
 ## PROJECT STRUCTURE
 
 ```

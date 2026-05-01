@@ -118,6 +118,14 @@ Code Quality:   ESLint + @typescript-eslint/strict
 - User-safe messages to client, full details server-side to Sentry + ErrorLog table
 - Every app has a client-side error boundary that POSTs to `/api/errors`
 
+### Navigation & Role Permissions
+- Every dashboard route added to the sidebar or top-nav **must** also be registered in `src/lib/nav-config.ts`
+- Use `alwaysEnabled: false` for any route that should be role-configurable (the default for new routes)
+- Use `alwaysEnabled: true` only for routes every authenticated user must always reach (e.g. `/dashboard`)
+- ADMIN role always has full access — only MANAGER, MEMBER, VIEWER are configurable
+- The `dashboard/settings` page is the UI for admins to toggle role access — never hard-code role checks in nav components
+- See `docs/ai/patterns.md` → **Nav Registration Pattern** for the full checklist
+
 ### Admin
 - Every app has an `/admin` route group protected by Clerk email allowlist
 - Admin check happens in middleware AND in each route handler — never just one
@@ -190,6 +198,8 @@ Code Quality:   ESLint + @typescript-eslint/strict
 ✗ Dark mode — light mode only
 ✗ Hardcode nav layout — always read from NEXT_PUBLIC_NAV_LAYOUT
 ✗ Build only one nav layout — always scaffold both topnav and sidenav
+✗ Add a route to DEFAULT_GROUPS or DEFAULT_ITEMS without registering it in nav-config.ts
+✗ Skip alwaysEnabled: false on new routes — every new route must be explicitly configured
 ✗ Fixed pixel widths on layout containers — use fluid widths
 ✗ Visible sidebar on mobile — use a drawer below lg:
 ✗ Full data table on mobile — use card list or horizontal scroll
@@ -254,6 +264,7 @@ Admin:        /admin route group exists · Email allowlist in middleware + handl
 Design:       data-dept and data-brand set · Login uses split-screen pattern
               No hardcoded hex · Light mode only · Gradient tokens used
               NEXT_PUBLIC_NAV_LAYOUT set in .env.local and .env.example
+Nav:          New route in DEFAULT_GROUPS/DEFAULT_ITEMS → registered in nav-config.ts with alwaysEnabled: false
 Responsive:   Tested at 375px · No fixed-width containers · Sidebar is a drawer on mobile
               Tables scroll or stack on mobile · Modals are bottom sheets on mobile
 Code:         ESLint clean · No unused imports · No console.log (only console.error)

@@ -1,6 +1,6 @@
 import { requireAdmin } from '@/lib/admin';
 import Link from 'next/link';
-import { AlertTriangle, Users, Shield } from 'lucide-react';
+import { AlertTriangle, Users, Shield, ShieldCheck } from 'lucide-react';
 
 const ADMIN_SECTIONS = [
   {
@@ -18,6 +18,14 @@ const ADMIN_SECTIONS = [
     description: 'View registered users synced from Clerk.',
     color: 'var(--dept)',
     bg: 'color-mix(in srgb, var(--dept) 10%, transparent)',
+  },
+  {
+    href: '/admin/api',
+    icon: ShieldCheck,
+    label: 'API Management',
+    description: 'Manage API keys and internal endpoints for service-to-service communication.',
+    color: '#6366F1',
+    bg: '#EEF2FF',
   },
 ];
 

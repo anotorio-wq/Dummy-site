@@ -13,16 +13,25 @@ datasource db {
 // Synced from Clerk via webhook. Enables local DB joins without Clerk API calls.
 
 model User {
-  id           String   @id @default(cuid())
-  clerkUserId  String   @unique
-  email        String   @unique
+  id           String    @id @default(cuid())
+  clerkUserId  String    @unique
+  email        String    @unique
   name         String?
   imageUrl     String?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  role         UserRole  @default(MEMBER)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 
   @@index([clerkUserId])
   @@index([email])
+  @@index([role])
+}
+
+enum UserRole {
+  ADMIN
+  MANAGER
+  MEMBER
+  VIEWER
 }
 
 // ─── ErrorLog ─────────────────────────────────────────────────────────────────
@@ -52,6 +61,71 @@ enum ErrorType {
   CLIENT
   SERVER
   CRON
+}
+
+// ─── NavPermission ────────────────────────────────────────────────────────────
+// Stores which dashboard routes each role can access.
+// ADMIN always has full access — only MANAGER, MEMBER, VIEWER are configurable.
+// If no record exists for a role+route pair, the route defaults to enabled.
+
+model NavPermission {
+  id      String   @id @default(cuid())
+  role    UserRole
+  route   String
+  enabled Boolean  @default(true)
+
+  @@unique([role, route])
+  @@index([role])
+}
+
+// ─── ApiKey ───────────────────────────────────────────────────────────────────
+// Credentials issued to other Proveli services so they can call this app's
+// internal APIs. The raw key is shown once at creation and never stored.
+
+model ApiKey {
+  id         String    @id @default(cuid())
+  name       String
+  serviceId  String
+  prefix     String    @unique
+  hashedKey  String    @unique
+  scopes     String[]  @default([])
+  enabled    Boolean   @default(true)
+  revokedAt  DateTime?
+  expiresAt  DateTime?
+  lastUsedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([prefix])
+  @@index([serviceId])
+  @@index([enabled])
+}
+
+// ─── ApiEndpoint ──────────────────────────────────────────────────────────────
+// Registry of internal API endpoints exposed by this app.
+// Admins can enable/disable endpoints without a deploy.
+
+model ApiEndpoint {
+  id          String     @id @default(cuid())
+  name        String
+  description String?
+  method      HttpMethod
+  path        String
+  scope       String     @default("all")
+  enabled     Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@unique([method, path])
+  @@index([enabled])
+}
+
+enum HttpMethod {
+  GET
+  POST
+  PUT
+  PATCH
+  DELETE
 }
 
 // ─── AuditLog ─────────────────────────────────────────────────────────────────

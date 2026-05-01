@@ -13,13 +13,15 @@ interface SidebarProps {
   onClose?: () => void;
 }
 
-const DEFAULT_GROUPS: NavGroup[] = [
+export const DEFAULT_GROUPS: NavGroup[] = [
   {
     items: [{ label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard }],
   },
   {
     label: 'App',
-    items: [{ label: 'Settings', href: '/dashboard/settings', icon: Settings }],
+    items: [
+      { label: 'Settings', href: '/dashboard/settings', icon: Settings },
+    ],
   },
   {
     label: 'System',
@@ -70,12 +72,13 @@ export function Sidebar({
                 const isActive =
                   pathname === item.href ||
                   (item.href !== '/dashboard' && pathname.startsWith(item.href));
+                const Icon = item.icon;
 
                 return (
                   <li key={item.href} className="relative">
                     <Link
                       href={item.href}
-                      onClick={onNavigate}
+                      {...(onNavigate ? { onClick: onNavigate } : {})}
                       className={cn(
                         'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm',
                         'transition-colors min-h-[44px]',
@@ -100,13 +103,19 @@ export function Sidebar({
                           'absolute left-0 w-[3px] rounded-r-full h-6 transition-opacity',
                           isActive ? 'opacity-100' : 'opacity-0',
                         )}
-                        style={{ background: 'var(--dept)' }}
+                        style={{
+                          background: 'linear-gradient(to bottom, var(--dept), var(--dept-dark))',
+                        }}
                       />
 
-                      <item.icon
-                        className={cn('h-4 w-4 shrink-0', !isActive && 'text-gray-400')}
-                        style={isActive ? { color: 'var(--dept)' } : undefined}
-                      />
+                      {Icon && (
+                        <span
+                          className="shrink-0"
+                          style={isActive ? { color: 'var(--dept)' } : undefined}
+                        >
+                          <Icon className={cn('h-4 w-4', !isActive && 'text-gray-400')} />
+                        </span>
+                      )}
 
                       <span className="flex-1 truncate">{item.label}</span>
 
